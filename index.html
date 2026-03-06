@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tug of War: Math Game</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ========================================================
+       HOME BUTTON
+  ======================================================== -->
+  <button class="home-btn" id="homeBtn" type="button">
+    <i class="fa-solid fa-house"></i>
+    <span id="homeBtnText">HOME</span>
+  </button>
+
+  <!-- ========================================================
+       LANGUAGE SELECTOR
+  ======================================================== -->
+  <div class="language-selector" id="languageSelector">
+    <button class="lang-toggle" id="langToggle" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <span class="lang-flag"><img id="langToggleFlag" src="https://flagcdn.com/w40/gb.png" alt="en"></span>
+      <span class="lang-code" id="langToggleText">EN</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </button>
+    <div class="lang-menu" id="langMenu" role="listbox">
+      <button class="lang-btn" data-lang="hi" data-short="HI" type="button">
+        <img src="https://flagcdn.com/w40/in.png" alt="hi"><span>हिन्दी</span>
+      </button>
+      <button class="lang-btn active" data-lang="en" data-short="EN" type="button">
+        <img src="https://flagcdn.com/w40/gb.png" alt="en"><span>English</span>
+      </button>
+      <button class="lang-btn" data-lang="mr" data-short="MR" type="button">
+        <img src="https://flagcdn.com/w40/in.png" alt="mr"><span>मराठी</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       HEADER
+  ======================================================== -->
+  <header class="game-header">
+    <h1 id="gameTitle">TUG OF WAR: MATH GAME</h1>
+  </header>
+
+  <!-- ========================================================
+       SETUP MODAL
+  ======================================================== -->
+  <div id="startScreen" class="modal-overlay">
+    <div class="modal-content" id="modalContent">
+      <h2 id="modalTitle">PREPARE YOUR TEAMS</h2>
+
+      <!-- Stepper -->
+      <div class="setup-stepper">
+        <div class="stepper-item active" data-step="0">
+          <div class="stepper-dot">1</div>
+          <div class="stepper-label" id="stepOperations">Operations</div>
+        </div>
+        <div class="stepper-line"></div>
+        <div class="stepper-item" data-step="1">
+          <div class="stepper-dot">2</div>
+          <div class="stepper-label" id="stepDifficulty">Difficulty</div>
+        </div>
+        <div class="stepper-line"></div>
+        <div class="stepper-item" data-step="2">
+          <div class="stepper-dot">3</div>
+          <div class="stepper-label" id="stepTeams">Teams</div>
+        </div>
+      </div>
+
+      <!-- Steps -->
+      <div class="setup-steps">
+
+        <!-- STEP 1: Operations -->
+        <section class="setup-step active" data-step="0">
+          <h3 id="operationLabel">Operations</h3>
+          <p class="setup-hint" id="operationHint">Select one or more operations</p>
+          <div class="operation-buttons">
+            <button type="button" class="operation-btn active" data-op="+">
+              <span class="op-symbol">+</span>
+              <span class="op-text" id="opAddText">Addition</span>
+            </button>
+            <button type="button" class="operation-btn" data-op="-">
+              <span class="op-symbol">−</span>
+              <span class="op-text" id="opSubText">Subtraction</span>
+            </button>
+            <button type="button" class="operation-btn" data-op="*">
+              <span class="op-symbol">×</span>
+              <span class="op-text" id="opMulText">Multiplication</span>
+            </button>
+            <button type="button" class="operation-btn" data-op="/">
+              <span class="op-symbol">÷</span>
+              <span class="op-text" id="opDivText">Division</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 2: Difficulty -->
+        <section class="setup-step" data-step="1">
+          <h3 id="difficultyLabel">Difficulty Level</h3>
+          <div class="difficulty-buttons">
+            <button type="button" class="difficulty-btn active" data-level="easy">
+              <i class="fas fa-lightbulb"></i>
+              <span id="easyText">Easy</span>
+            </button>
+            <button type="button" class="difficulty-btn" data-level="medium">
+              <i class="fas fa-brain"></i>
+              <span id="mediumText">Medium</span>
+            </button>
+            <button type="button" class="difficulty-btn" data-level="hard">
+              <i class="fas fa-fire"></i>
+              <span id="hardText">Hard</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 3: Teams -->
+        <section class="setup-step" data-step="2">
+          <div class="team-setup">
+            <div class="team-box team-left">
+              <div class="team-icon"><i class="fas fa-users"></i></div>
+              <h3 id="team1Label">TEAM 1 (BLUE)</h3>
+              <input type="text" id="teamLeftName" placeholder="Team name" maxlength="20" autocomplete="off">
+            </div>
+            <div class="vs-divider">VS</div>
+            <div class="team-box team-right">
+              <div class="team-icon"><i class="fas fa-users"></i></div>
+              <h3 id="team2Label">TEAM 2 (RED)</h3>
+              <input type="text" id="teamRightName" placeholder="Team name" maxlength="20" autocomplete="off">
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /setup-steps -->
+
+      <!-- Nav buttons -->
+      <div class="setup-nav">
+        <button type="button" id="setupBackBtn" class="btn-secondary" disabled>
+          <i class="fas fa-arrow-left"></i>
+          <span id="backBtnText">BACK</span>
+        </button>
+        <button type="button" id="setupNextBtn" class="btn-primary nav-btn">
+          <span id="nextBtnText">NEXT</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+        <button type="button" id="startGameBtn" class="btn-primary nav-btn" style="display:none">
+          <i class="fas fa-play"></i>
+          <span id="startBtnText">START GAME</span>
+        </button>
+      </div>
+
+    </div><!-- /modal-content -->
+  </div><!-- /startScreen -->
+
+  <!-- ========================================================
+       COUNTDOWN
+  ======================================================== -->
+  <div id="countdown" class="countdown-overlay"></div>
+
+  <!-- ========================================================
+       WINNER OVERLAY  ← FIXED FULLSCREEN at body level
+       NOT inside arena/canvas — works perfectly on all screens
+  ======================================================== -->
+  <div id="winnerDisplay" class="winner-overlay" style="display:none" aria-modal="true" role="dialog">
+    <div class="winner-card">
+
+      <!-- Trophy -->
+      <div class="w-trophy" id="trophyIcon" aria-hidden="true">🏆</div>
+
+      <!-- Team name -->
+      <h2 class="w-title" id="winnerName"></h2>
+
+      <!-- Winner label -->
+      <p class="w-label" id="winnerMessage">Winner!</p>
+
+      <!-- Stats row -->
+      <div class="w-stats">
+        <div class="w-stat w-stat-blue">
+          <i class="fas fa-check-circle"></i>
+          <span class="w-stat-num" id="winnerCorrectAnswers">0</span>
+          <small id="correctAnswersLabel">CORRECT ANSWERS</small>
+        </div>
+        <div class="w-stat w-stat-red">
+          <i class="fas fa-clock"></i>
+          <span class="w-stat-num" id="winnerTime">00:00</span>
+          <small id="timeLabel">TIME</small>
+        </div>
+      </div>
+
+      <!-- Play Again -->
+      <button class="w-replay-btn" id="replayBtn" type="button" onclick="location.reload()">
+        <i class="fas fa-redo"></i>
+        <span id="playAgainText">PLAY AGAIN</span>
+      </button>
+
+    </div><!-- /winner-card -->
+  </div><!-- /winnerDisplay -->
+
+  <!-- ========================================================
+       GAME AREA
+  ======================================================== -->
+  <main class="game-shell">
+    <div class="game-stage" id="gameStage">
+      <div class="game-board" id="gameBoard">
+
+        <!-- ── BLUE TEAM PANEL ── -->
+        <div class="calculator-panel panel-left" id="panelLeft">
+          <div class="panel-header">
+            <h3 id="leftTeamHeader">Team 1</h3>
+            <div class="score-badge" id="leftScore">0</div>
+          </div>
+          <div class="problem-display" id="leftProblem">
+            <span id="leftProblemText">? + ? = ?</span>
+          </div>
+          <input type="text" class="answer-input" id="leftInput" readonly placeholder="—">
+          <div class="keypad">
+            <button class="key-btn" data-side="left" data-value="1">1</button>
+            <button class="key-btn" data-side="left" data-value="2">2</button>
+            <button class="key-btn" data-side="left" data-value="3">3</button>
+            <button class="key-btn" data-side="left" data-value="4">4</button>
+            <button class="key-btn" data-side="left" data-value="5">5</button>
+            <button class="key-btn" data-side="left" data-value="6">6</button>
+            <button class="key-btn" data-side="left" data-value="7">7</button>
+            <button class="key-btn" data-side="left" data-value="8">8</button>
+            <button class="key-btn" data-side="left" data-value="9">9</button>
+            <button class="key-btn key-clear"  data-side="left"  data-action="clear"><i class="fas fa-times"></i></button>
+            <button class="key-btn"             data-side="left"  data-value="0">0</button>
+            <button class="key-btn key-submit"  data-side="left"  data-action="submit"><i class="fas fa-check"></i></button>
+          </div>
+        </div>
+
+        <!-- ── ARENA ── -->
+        <div class="arena-container" id="arenaContainer">
+
+          <!-- Scoreboard bar -->
+          <div class="arena-scoreboard">
+            <div class="score-item score-blue">
+              <span class="s-name" id="leftTeamName">Team 1</span>
+              <span class="s-val"  id="leftCorrectCount">0</span>
+            </div>
+            <div class="timer-col">
+              <div class="timer-wrap">
+                <i class="fas fa-clock"></i>
+                <span id="gameTimer">00:00</span>
+              </div>
+              <!-- Pause button injected here by JS -->
+            </div>
+            <div class="score-item score-red">
+              <span class="s-name" id="rightTeamName">Team 2</span>
+              <span class="s-val"  id="rightCorrectCount">0</span>
+            </div>
+          </div>
+
+          <!-- Canvas field — NO winner overlay inside -->
+          <div class="arena" id="arenaBox">
+            <canvas id="ropeCanvas"></canvas>
+          </div>
+
+        </div><!-- /arena-container -->
+
+        <!-- ── RED TEAM PANEL ── -->
+        <div class="calculator-panel panel-right" id="panelRight">
+          <div class="panel-header">
+            <h3 id="rightTeamHeader">Team 2</h3>
+            <div class="score-badge" id="rightScore">0</div>
+          </div>
+          <div class="problem-display" id="rightProblem">
+            <span id="rightProblemText">? + ? = ?</span>
+          </div>
+          <input type="text" class="answer-input" id="rightInput" readonly placeholder="—">
+          <div class="keypad">
+            <button class="key-btn" data-side="right" data-value="1">1</button>
+            <button class="key-btn" data-side="right" data-value="2">2</button>
+            <button class="key-btn" data-side="right" data-value="3">3</button>
+            <button class="key-btn" data-side="right" data-value="4">4</button>
+            <button class="key-btn" data-side="right" data-value="5">5</button>
+            <button class="key-btn" data-side="right" data-value="6">6</button>
+            <button class="key-btn" data-side="right" data-value="7">7</button>
+            <button class="key-btn" data-side="right" data-value="8">8</button>
+            <button class="key-btn" data-side="right" data-value="9">9</button>
+            <button class="key-btn key-clear"  data-side="right" data-action="clear"><i class="fas fa-times"></i></button>
+            <button class="key-btn"             data-side="right" data-value="0">0</button>
+            <button class="key-btn key-submit"  data-side="right" data-action="submit"><i class="fas fa-check"></i></button>
+          </div>
+        </div>
+
+      </div><!-- /game-board -->
+    </div><!-- /game-stage -->
+  </main>
+
+  <!-- ========================================================
+       FOOTER
+  ======================================================== -->
+  <footer class="game-footer">
+    <div class="social-links"></div>
+    <p class="footer-credit"><span id="authorText">Developer:</span> @patil</p>
+  </footer>
+
+  <!-- ========================================================
+       ZOOM / FULLSCREEN CONTROLS
+  ======================================================== -->
+  <div class="view-controls">
+    <button class="view-btn" id="zoomOutBtn"   type="button"><i class="fa-solid fa-minus"></i></button>
+    <span   class="view-label" id="zoomLabel">100%</span>
+    <button class="view-btn" id="zoomInBtn"    type="button"><i class="fa-solid fa-plus"></i></button>
+    <button class="view-btn" id="fullscreenBtn" type="button"><i class="fa-solid fa-expand"></i></button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
